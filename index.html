@@ -331,8 +331,8 @@
 
   /* colour grading: three looks, drifting circles */
   .v-color{--a:#ff7a59; --b:#3fd6c4; --c:#8a6dff;}
-  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; opacity:.85; will-change:transform; transition:background-color .6s ease;}
-  .v-color .orb::after{content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 60%);}
+  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; opacity:.7; will-change:transform; transition:background-color .6s ease; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35), inset -10px -14px 36px rgba(0,0,0,.10), inset 10px 12px 34px rgba(255,255,255,.28);}
+  .v-color .orb::after{content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.6), rgba(255,255,255,0) 52%), linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%, rgba(0,0,0,.08));}
   .v-color .o1{left:2%; top:4%; background-color:var(--a); animation:orbA 7s ease-in-out infinite alternate;}
   .v-color .o2{right:0; top:10%; background-color:var(--b); animation:orbB 8.5s ease-in-out infinite alternate;}
   .v-color .o3{left:21%; bottom:0; background-color:var(--c); animation:orbC 9.5s ease-in-out infinite alternate;}
@@ -340,7 +340,7 @@
   @keyframes orbB{to{transform:translate(-30%,22%);}}
   @keyframes orbC{to{transform:translate(18%,-30%);}}
   .swatches{display:flex; justify-content:center; gap:14px;}
-  .sw{width:46px; height:46px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; background:conic-gradient(var(--a) 0 33%, var(--b) 0 66%, var(--c) 0); box-shadow:0 0 0 2px rgba(250,249,246,.35); transition:transform .2s ease, box-shadow .2s ease;}
+  .sw{width:46px; height:46px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; background:linear-gradient(135deg, var(--a), var(--b) 55%, var(--c)) border-box; box-shadow:0 0 0 2px rgba(250,249,246,.35); transition:transform .2s ease, box-shadow .2s ease;}
   .sw.on{box-shadow:0 0 0 3px #fff; transform:scale(1.12);}
   .sw:focus-visible{outline:2px solid var(--mint); outline-offset:4px;}
 
