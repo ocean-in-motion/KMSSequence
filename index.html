@@ -330,8 +330,8 @@
   }
 
   /* colour grading: slider pulls the circles together */
-  .v-color{--p:.35; filter:hue-rotate(calc(var(--p) * 70deg)) saturate(1.2);}
-  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; mix-blend-mode:screen; transition:transform .12s linear;}
+  .v-color{--p:.35; isolation:isolate; contain:layout paint;}
+  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; mix-blend-mode:screen; will-change:transform; backface-visibility:hidden;}
   .v-color .o1{left:2%; top:4%; background:radial-gradient(circle at 35% 35%, #ff7a59, #b3341a 70%); transform:translate(calc((var(--p) - .5) * 60%), calc((var(--p) - .5) * 60%));}
   .v-color .o2{right:0; top:10%; background:radial-gradient(circle at 40% 40%, #3fd6c4, #0b6f66 70%); transform:translate(calc((.5 - var(--p)) * 60%), calc((var(--p) - .5) * 40%));}
   .v-color .o3{left:21%; bottom:0; background:radial-gradient(circle at 40% 40%, #8a6dff, #3a1fa8 70%); transform:translate(0, calc((.5 - var(--p)) * 70%));}
@@ -790,7 +790,7 @@
       <div class="ch-text"><span class="ch-num">03</span><h2>Motion graphics</h2><p>Titles, lower-thirds and simple animation.</p></div>
       <div class="ch-visual">
         <div class="viz v-motion" id="motionViz" role="button" tabindex="0" aria-label="Change shape"><div class="mshape" id="mshape"></div></div>
-        <p class="hint">Tap the shape · tilt your phone</p>
+        <p class="hint">Tap the shape</p>
       </div>
     </article>
     <article class="chapter c-mint" style="--i:3">
