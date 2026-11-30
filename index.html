@@ -277,6 +277,83 @@
   .stage .carousel-caption .cc-sub{color:var(--muted-inv);}
   .stage .carousel-empty{background:transparent; border-color:#3a3a37; color:var(--muted-inv);}
 
+
+  /* ================= EDITING: scrolling chapters ================= */
+  .chapters{max-width:var(--maxw); margin:0 auto; padding:clamp(36px,6vw,72px) var(--gutter) 0;}
+  .chapter{
+    position:sticky; top:calc(84px + var(--i) * 16px);
+    min-height:min(66vh,520px);
+    display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(20px,4vw,56px); align-items:center;
+    padding:clamp(26px,5vw,64px); margin-bottom:clamp(18px,3vw,32px);
+    border-radius:28px; overflow:hidden;
+    box-shadow:0 -14px 40px rgba(0,0,0,.10);
+  }
+  .c-ink{background:var(--ink); color:var(--paper); --stroke:var(--paper);}
+  .c-pine{background:var(--pine); color:var(--paper); --stroke:var(--paper);}
+  .c-stone{background:#e9e8e1; color:var(--ink); --stroke:var(--ink);}
+  .c-mint{background:var(--mint); color:var(--ink); --stroke:var(--ink);}
+  .ch-num{
+    display:block; font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.04em; line-height:1;
+    font-size:clamp(64px,13vw,170px); color:transparent; -webkit-text-stroke:1.5px var(--stroke); opacity:.7; margin-bottom:clamp(8px,2vw,22px);
+  }
+  .ch-text h2{font-size:clamp(32px,5.4vw,64px); letter-spacing:-0.035em; margin-bottom:12px;}
+  .ch-text p{font-size:clamp(16px,1.8vw,20px); opacity:.78; max-width:30ch;}
+  .ch-visual{position:relative; width:100%; aspect-ratio:1; max-height:min(46vh,400px); justify-self:center; }
+  @media (max-width:760px){
+    .chapter{grid-template-columns:1fr; min-height:0; gap:14px; padding:24px 22px 26px; border-radius:22px; position:relative; top:auto;}
+    .ch-num{font-size:52px; margin-bottom:4px;}
+    .ch-text h2{font-size:34px;}
+    .ch-visual{height:170px; max-height:none; aspect-ratio:auto;}
+    .v-color, .v-motion{width:170px;}
+    .v-retouch{height:150px;}
+    .v-color .orb{width:58%;}
+  }
+
+  /* colour grading: drifting blended orbs */
+  .v-color{filter:saturate(1.2); animation:hueCycle 14s linear infinite;}
+  .v-color .orb{position:absolute; width:62%; aspect-ratio:1; border-radius:50%; mix-blend-mode:screen; filter:blur(2px);}
+  .v-color .o1{left:4%; top:6%; background:radial-gradient(circle at 35% 35%, #ff7a59, #b3341a 70%); animation:orbA 9s ease-in-out infinite alternate;}
+  .v-color .o2{right:2%; top:14%; background:radial-gradient(circle at 40% 40%, #3fd6c4, #0b6f66 70%); animation:orbB 11s ease-in-out infinite alternate;}
+  .v-color .o3{left:20%; bottom:0; background:radial-gradient(circle at 40% 40%, #8a6dff, #3a1fa8 70%); animation:orbC 10s ease-in-out infinite alternate;}
+  @keyframes orbA{to{transform:translate(18%,12%) scale(1.08);}}
+  @keyframes orbB{to{transform:translate(-14%,10%) scale(.92);}}
+  @keyframes orbC{to{transform:translate(10%,-16%) scale(1.1);}}
+  @keyframes hueCycle{to{filter:saturate(1.2) hue-rotate(360deg);}}
+
+  /* sound design: equaliser bars */
+  .v-sound{display:flex; align-items:center; justify-content:center; gap:clamp(3px,.8vw,7px);}
+  .v-sound i{
+    display:block; flex:1; max-width:14px; height:calc(var(--h) * 1%); min-height:8%; border-radius:999px;
+    background:linear-gradient(to top, var(--mint), #e9fff8); transform-origin:center;
+    animation:eq 1.15s ease-in-out infinite alternate; animation-delay:calc(var(--t) * -1);
+  }
+  @keyframes eq{0%{transform:scaleY(.18);} 100%{transform:scaleY(1);}}
+
+  /* motion graphics: morphing shapes */
+  .v-motion .shape{position:absolute; inset:14%; border:2px solid var(--ink);}
+  .v-motion .s1{animation:morph 6s ease-in-out infinite alternate;}
+  .v-motion .s2{inset:26%; border-color:var(--pine); background:rgba(3,49,41,.10); animation:morph 6s ease-in-out infinite alternate-reverse;}
+  .v-motion .dot{position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px; border-radius:50%; background:var(--pine); animation:orbit 5s linear infinite;}
+  @keyframes morph{0%{border-radius:50%; transform:rotate(0);} 50%{border-radius:18%; transform:rotate(90deg) scale(.92);} 100%{border-radius:0; transform:rotate(180deg);}}
+  @keyframes orbit{from{transform:rotate(0) translateX(clamp(60px,12vw,150px)) rotate(0);} to{transform:rotate(360deg) translateX(clamp(60px,12vw,150px)) rotate(-360deg);}}
+
+  /* retouching: blemished -> clean wipe */
+  .v-retouch{border-radius:20px; overflow:hidden;}
+  .v-retouch .rt-base, .v-retouch .rt-clean{position:absolute; inset:0;}
+  .v-retouch .rt-base{
+    background:
+      radial-gradient(circle at 24% 30%, rgba(90,40,30,.55) 0 4%, transparent 4.6%),
+      radial-gradient(circle at 62% 22%, rgba(90,40,30,.5) 0 3%, transparent 3.6%),
+      radial-gradient(circle at 48% 58%, rgba(90,40,30,.55) 0 5%, transparent 5.6%),
+      radial-gradient(circle at 78% 70%, rgba(90,40,30,.5) 0 3.4%, transparent 4%),
+      radial-gradient(circle at 30% 80%, rgba(90,40,30,.45) 0 2.6%, transparent 3.2%),
+      linear-gradient(145deg, #e8b99a, #c98a6b);
+  }
+  .v-retouch .rt-clean{background:linear-gradient(145deg, #f1cfb6, #d9a283); animation:wipe 5s ease-in-out infinite alternate;}
+  .v-retouch .rt-line{position:absolute; top:0; bottom:0; width:2px; background:#fff; box-shadow:0 0 14px rgba(255,255,255,.8); animation:wipeLine 5s ease-in-out infinite alternate;}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0);} to{clip-path:inset(0 0 0 0);}}
+  @keyframes wipeLine{from{left:0;} to{left:calc(100% - 2px);}}
+
   /* photography gallery (masonry) */
   .gallery{display:none; padding:clamp(56px,8vw,96px) 0 0;}
   .gallery.has-items{display:block;}
@@ -642,20 +719,26 @@
     <div class="wrap">
       <h1>Editing</h1>
       <p class="lead">Color, sound, motion graphics and retouching, from first cut to final export.</p>
-      <ul class="tags"><li>Color grading</li><li>Sound design</li><li>Motion graphics</li><li>Retouching</li></ul>
     </div>
   </section>
 
-  <section class="stage carousel-wrap">
-    <div class="carousel reveal" id="editingCarousel">
-      <div class="carousel-viewport">
-        <div class="carousel-track" id="editingTrack"></div>
-      </div>
-      <button class="carousel-btn prev" id="editPrev" aria-label="Previous">‹</button>
-      <button class="carousel-btn next" id="editNext" aria-label="Next">›</button>
-      <div class="carousel-dots" id="editingDots"></div>
-      <p class="carousel-caption" id="editingCaption"></p>
-    </div>
+  <section class="chapters">
+    <article class="chapter c-ink" style="--i:0">
+      <div class="ch-text"><span class="ch-num">01</span><h2>Color grading</h2><p>One consistent look across a whole shoot.</p></div>
+      <div class="ch-visual v-color" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+    </article>
+    <article class="chapter c-pine" style="--i:1">
+      <div class="ch-text"><span class="ch-num">02</span><h2>Sound design</h2><p>Clean dialogue, a balanced mix, the right score.</p></div>
+      <div class="ch-visual v-sound" aria-hidden="true"><i style="--h:30; --t:0.0s"></i><i style="--h:55; --t:0.2s"></i><i style="--h:80; --t:0.45s"></i><i style="--h:45; --t:0.1s"></i><i style="--h:95; --t:0.6s"></i><i style="--h:60; --t:0.3s"></i><i style="--h:35; --t:0.75s"></i><i style="--h:85; --t:0.15s"></i><i style="--h:50; --t:0.5s"></i><i style="--h:70; --t:0.35s"></i><i style="--h:40; --t:0.85s"></i><i style="--h:90; --t:0.05s"></i><i style="--h:55; --t:0.65s"></i><i style="--h:75; --t:0.25s"></i><i style="--h:35; --t:0.55s"></i><i style="--h:65; --t:0.4s"></i><i style="--h:85; --t:0.7s"></i><i style="--h:45; --t:0.9s"></i><i style="--h:60; --t:0.12s"></i><i style="--h:95; --t:0.52s"></i><i style="--h:40; --t:0.28s"></i><i style="--h:70; --t:0.8s"></i><i style="--h:55; --t:0.18s"></i><i style="--h:80; --t:0.62s"></i></div>
+    </article>
+    <article class="chapter c-stone" style="--i:2">
+      <div class="ch-text"><span class="ch-num">03</span><h2>Motion graphics</h2><p>Titles, lower-thirds and simple animation.</p></div>
+      <div class="ch-visual v-motion" aria-hidden="true"><i class="shape s1"></i><i class="shape s2"></i><i class="dot"></i></div>
+    </article>
+    <article class="chapter c-mint" style="--i:3">
+      <div class="ch-text"><span class="ch-num">04</span><h2>Retouching</h2><p>Careful fixes that still look natural.</p></div>
+      <div class="ch-visual v-retouch" aria-hidden="true"><div class="rt-base"></div><div class="rt-clean"></div><span class="rt-line"></span></div>
+    </article>
   </section>
 
   <section class="page-end">
@@ -989,13 +1072,6 @@
     startAuto();
   }
 
-  // ---------- placeholder graphics (shown only until real content is uploaded) ----------
-  const editingPlaceholders = [
-        {type:"photo", url:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiMwYTBhMGEiLz4KPGcgc3Ryb2tlPSIjN2ZiOWE4IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiPgo8cGF0aCBkPSJNNjAgMzAwIFExMjAgMTgwIDE4MCAzMDAgVDMwMCAzMDAgVDQyMCAzMDAgVDU0MCAzMDAgVDY2MCAzMDAgVDc0MCAzMDAiIC8+CjwvZz4KPGxpbmUgeDE9IjQwMCIgeTE9IjIwMCIgeDI9IjQwMCIgeTI9IjQwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSI2IiBmaWxsPSIjZmZmZmZmIi8+CjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiNhOGE4YTIiIGxldHRlci1zcGFjaW5nPSIyIj4KPHRleHQgeD0iNjAiIHk9IjQ1MCI+U0FNUExFIC8gU09VTkQgREVTSUdOPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=", title:"", caption:""},
-        {type:"photo", url:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiMwYTBhMGEiLz4KPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiPgo8Y2lyY2xlIGN4PSIyMjAiIGN5PSIzMDAiIHI9IjkwIi8+CjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iOTAiIHN0cm9rZT0iIzdmYjlhOCIvPgo8Y2lyY2xlIGN4PSI1ODAiIGN5PSIzMDAiIHI9IjkwIi8+CjwvZz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjcwIiByPSI1IiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjQyMCIgY3k9IjMzMCIgcj0iNSIgZmlsbD0iIzdmYjlhOCIvPgo8Y2lyY2xlIGN4PSI1NjAiIGN5PSIyODAiIHI9IjUiIGZpbGw9IiNmZmZmZmYiLz4KPGcgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2E4YThhMiIgbGV0dGVyLXNwYWNpbmc9IjIiPgo8dGV4dCB4PSI2MCIgeT0iNDUwIj5TQU1QTEUgLyBTSEFET1dTIOKAlCBNSURTIOKAlCBISUdITElHSFRTPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=", title:"", caption:""},
-        {type:"photo", url:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiMwYTBhMGEiLz4KPGxpbmUgeDE9IjYwIiB5MT0iMjIwIiB4Mj0iNzQwIiB5Mj0iMjIwIiBzdHJva2U9IiMzYTNhMzciIHN0cm9rZS13aWR0aD0iMSIvPgo8bGluZSB4MT0iNjAiIHkxPSIzODAiIHgyPSI3NDAiIHkyPSIzODAiIHN0cm9rZT0iIzNhM2EzNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxyZWN0IHg9IjYwIiB5PSIxOTAiIHdpZHRoPSIxNjAiIGhlaWdodD0iNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjI0MCIgeT0iMTkwIiB3aWR0aD0iOTAiIGhlaWdodD0iNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdmYjlhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjM1MCIgeT0iMzUwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI1NzAiIHk9IjM1MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZiOWE4IiBzdHJva2Utd2lkdGg9IjIiLz4KPGcgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2E4YThhMiIgbGV0dGVyLXNwYWNpbmc9IjIiPgo8dGV4dCB4PSI2MCIgeT0iNDUwIj5TQU1QTEUgLyBUSU1FTElORSBDVVQ8L3RleHQ+CjwvZz4KPC9zdmc+Cg==", title:"", caption:""},
-        {type:"photo", url:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiMwYTBhMGEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMjAiIHdpZHRoPSI1MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8bGluZSB4MT0iNDAwIiB5MT0iMTIwIiB4Mj0iNDAwIiB5Mj0iNDQwIiBzdHJva2U9IiM3ZmI5YTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA2Ii8+CjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNhOGE4YTIiIGxldHRlci1zcGFjaW5nPSIyIj4KPHRleHQgeD0iMTkwIiB5PSIxNjAiPkJFRk9SRTwvdGV4dD4KPHRleHQgeD0iNTYwIiB5PSIxNjAiPkFGVEVSPC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjQ4MCI+U0FNUExFIC8gUkVUT1VDSCBQQVNTPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=", title:"", caption:""},
-      ];
 
   // ---------- home page: scrolling film strip ----------
   function renderHomeWork(photos){
@@ -1104,20 +1180,11 @@
       nextEl: document.getElementById('vidNext'),
       captionEl: document.getElementById('videoCaption')
     };
-    const editingCarouselEls = {
-      carouselEl: document.getElementById('editingCarousel'),
-      trackEl: document.getElementById('editingTrack'),
-      dotsEl: document.getElementById('editingDots'),
-      prevEl: document.getElementById('editPrev'),
-      nextEl: document.getElementById('editNext'),
-      captionEl: document.getElementById('editingCaption')
-    };
 
     const configured = typeof firebaseConfig !== 'undefined' && firebaseConfig.apiKey && firebaseConfig.apiKey !== 'YOUR_API_KEY';
     if(!configured){
       buildCarousel({...photoCarouselEls, items: [], kind: 'photo'});
       buildCarousel({...videoCarouselEls, items: [], kind: 'video'});
-      buildCarousel({...editingCarouselEls, items: editingPlaceholders, kind: 'photo'});
       return;
     }
 
@@ -1125,7 +1192,7 @@
       if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
       const db = firebase.firestore();
       db.collection('content').orderBy('createdAt', 'asc').get().then(snapshot => {
-        const byPage = {photography: [], videography: [], editing: []};
+        const byPage = {photography: [], videography: []};
         snapshot.forEach(doc => {
           const d = doc.data();
           if(byPage[d.page]) byPage[d.page].push(d);
@@ -1135,21 +1202,17 @@
         renderGallery(byPage.photography);
         if(byPage.photography.length) setRowThumb('photography', byPage.photography[byPage.photography.length - 1].url);
         if(byPage.videography.length) setRowThumb('videography', 'https://i.ytimg.com/vi/' + byPage.videography[0].videoId + '/hqdefault.jpg');
-        setRowThumb('editing', (byPage.editing[0] || editingPlaceholders[0]).url);
         buildCarousel({...photoCarouselEls, items: byPage.photography, kind: 'photo'});
         buildCarousel({...videoCarouselEls, items: byPage.videography, kind: 'video'});
-        buildCarousel({...editingCarouselEls, items: byPage.editing.length ? byPage.editing : editingPlaceholders, kind: 'photo'});
       }).catch(err => {
         console.warn('Site content failed to load:', err);
         buildCarousel({...photoCarouselEls, items: [], kind: 'photo'});
         buildCarousel({...videoCarouselEls, items: [], kind: 'video'});
-        buildCarousel({...editingCarouselEls, items: editingPlaceholders, kind: 'photo'});
         });
     } catch(err){
       console.warn('Firebase not available yet:', err);
       buildCarousel({...photoCarouselEls, items: [], kind: 'photo'});
       buildCarousel({...videoCarouselEls, items: [], kind: 'video'});
-      buildCarousel({...editingCarouselEls, items: editingPlaceholders, kind: 'photo'});
     }
   })();
 
