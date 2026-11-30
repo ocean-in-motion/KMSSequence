@@ -329,12 +329,20 @@
     .v-sound{width:100%; height:auto; aspect-ratio:2/1; max-height:none;}
   }
 
-  /* colour grading: slider pulls the circles together */
-  .v-color{--p:.35;}
-  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; opacity:.82; will-change:transform;}
-  .v-color .o1{left:2%; top:4%; background:radial-gradient(circle at 35% 35%, #ff7a59, #b3341a 70%); transform:translate(calc((var(--p) - .5) * 60%), calc((var(--p) - .5) * 60%));}
-  .v-color .o2{right:0; top:10%; background:radial-gradient(circle at 40% 40%, #3fd6c4, #0b6f66 70%); transform:translate(calc((.5 - var(--p)) * 60%), calc((var(--p) - .5) * 40%));}
-  .v-color .o3{left:21%; bottom:0; background:radial-gradient(circle at 40% 40%, #8a6dff, #3a1fa8 70%); transform:translate(0, calc((.5 - var(--p)) * 70%));}
+  /* colour grading: three looks, drifting circles */
+  .v-color{--a:#ff7a59; --b:#3fd6c4; --c:#8a6dff;}
+  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; opacity:.85; will-change:transform; transition:background-color .6s ease;}
+  .v-color .orb::after{content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 60%);}
+  .v-color .o1{left:2%; top:4%; background-color:var(--a); animation:orbA 7s ease-in-out infinite alternate;}
+  .v-color .o2{right:0; top:10%; background-color:var(--b); animation:orbB 8.5s ease-in-out infinite alternate;}
+  .v-color .o3{left:21%; bottom:0; background-color:var(--c); animation:orbC 9.5s ease-in-out infinite alternate;}
+  @keyframes orbA{to{transform:translate(34%,24%);}}
+  @keyframes orbB{to{transform:translate(-30%,22%);}}
+  @keyframes orbC{to{transform:translate(18%,-30%);}}
+  .swatches{display:flex; justify-content:center; gap:14px;}
+  .sw{width:46px; height:46px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; background:conic-gradient(var(--a) 0 33%, var(--b) 0 66%, var(--c) 0); box-shadow:0 0 0 2px rgba(250,249,246,.35); transition:transform .2s ease, box-shadow .2s ease;}
+  .sw.on{box-shadow:0 0 0 3px #fff; transform:scale(1.12);}
+  .sw:focus-visible{outline:2px solid var(--mint); outline-offset:4px;}
 
   /* sound design: the wave */
   .v-sound{aspect-ratio:2/1; max-height:none;}
@@ -769,7 +777,11 @@
       <div class="ch-text"><span class="ch-num">01</span><h2>Color grading</h2><p>One consistent look across a whole shoot.</p></div>
       <div class="ch-visual">
         <div class="viz v-color" id="colorViz" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
-        <input type="range" class="ch-range" id="colorRange" min="0" max="100" value="35" aria-label="Move the circles">
+        <div class="swatches" id="swatches" role="group" aria-label="Color look">
+          <button class="sw on" data-pal="0" aria-label="Warm look" style="--a:#ff7a59;--b:#3fd6c4;--c:#8a6dff"></button>
+          <button class="sw" data-pal="1" aria-label="Teal look" style="--a:#1fb5a8;--b:#3b82f6;--c:#a3e635"></button>
+          <button class="sw" data-pal="2" aria-label="Golden look" style="--a:#f5b83d;--b:#e5484d;--c:#f97316"></button>
+        </div>
       </div>
     </article>
     <article class="chapter c-pine" style="--i:1">
@@ -1163,14 +1175,14 @@
 
   // ---------- editing page: interactive visuals ----------
   (function(){
-    // 1) colour grading: slider pulls the circles together
+    // 1) colour grading: three looks recolour the drifting circles
     const colorViz = document.getElementById('colorViz');
-    const colorRange = document.getElementById('colorRange');
-    if(colorViz && colorRange){
-      const setColor = () => colorViz.style.setProperty('--p', colorRange.value / 100);
-      colorRange.addEventListener('input', setColor);
-      setColor();
-    }
+    const sws = Array.from(document.querySelectorAll('#swatches .sw'));
+    sws.forEach(sw => sw.addEventListener('click', () => {
+      if(!colorViz) return;
+      ['a','b','c'].forEach(k => colorViz.style.setProperty('--' + k, sw.style.getPropertyValue('--' + k)));
+      sws.forEach(x => x.classList.toggle('on', x === sw));
+    }));
 
     // 2) sound design: slider morphs the wave from sine to saw
     const wavePath = document.getElementById('wavePath');
