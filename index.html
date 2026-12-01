@@ -330,17 +330,23 @@
   }
 
   /* colour grading: three looks, drifting circles */
-  .v-color{--a:#ff7a59; --b:#3fd6c4; --c:#8a6dff;}
-  .v-color .orb{position:absolute; width:58%; aspect-ratio:1; border-radius:50%; opacity:.7; will-change:transform; transition:background-color .6s ease; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35), inset -10px -14px 36px rgba(0,0,0,.10), inset 10px 12px 34px rgba(255,255,255,.28);}
-  .v-color .orb::after{content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.6), rgba(255,255,255,0) 52%), linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%, rgba(0,0,0,.08));}
-  .v-color .o1{left:2%; top:4%; background-color:var(--a); animation:orbA 7s ease-in-out infinite alternate;}
-  .v-color .o2{right:0; top:10%; background-color:var(--b); animation:orbB 8.5s ease-in-out infinite alternate;}
-  .v-color .o3{left:21%; bottom:0; background-color:var(--c); animation:orbC 9.5s ease-in-out infinite alternate;}
-  @keyframes orbA{to{transform:translate(34%,24%);}}
-  @keyframes orbB{to{transform:translate(-30%,22%);}}
-  @keyframes orbC{to{transform:translate(18%,-30%);}}
+  @property --a{syntax:'<color>'; inherits:true; initial-value:#ff9a5a;}
+  @property --b{syntax:'<color>'; inherits:true; initial-value:#ff4d7e;}
+  @property --c{syntax:'<color>'; inherits:true; initial-value:#7b5cff;}
+  .v-color, .sw[data-pal="0"], .v-color[data-pal="0"]{--a:#ffb35a; --b:#ff4d7e; --c:#7b5cff;}
+  .v-color[data-pal="1"], .sw[data-pal="1"]{--a:#5eead4; --b:#3b82f6; --c:#a78bfa;}
+  .v-color[data-pal="2"], .sw[data-pal="2"]{--a:#fde68a; --b:#fb923c; --c:#ef4444;}
+  .v-color{border-radius:28px; overflow:hidden; background:linear-gradient(145deg, var(--a), var(--b) 55%, var(--c)); transition:--a .7s ease, --b .7s ease, --c .7s ease;}
+  .v-color::before{content:""; position:absolute; inset:0; background:rgba(8,8,8,.55);}
+  .v-color .orb{position:absolute; width:52%; aspect-ratio:1; border-radius:50%; will-change:transform; box-shadow:0 18px 40px rgba(0,0,0,.35);}
+  .v-color .o1{left:8%; top:8%; background:linear-gradient(145deg, var(--a), var(--b)); animation:orbA 7s ease-in-out infinite alternate;}
+  .v-color .o2{right:6%; top:14%; background:linear-gradient(145deg, var(--b), var(--c)); animation:orbB 8.5s ease-in-out infinite alternate;}
+  .v-color .o3{left:24%; bottom:6%; background:linear-gradient(145deg, var(--c), var(--a)); animation:orbC 9.5s ease-in-out infinite alternate;}
+  @keyframes orbA{to{transform:translate(30%,20%);}}
+  @keyframes orbB{to{transform:translate(-26%,18%);}}
+  @keyframes orbC{to{transform:translate(16%,-26%);}}
   .swatches{display:flex; justify-content:center; gap:14px;}
-  .sw{width:46px; height:46px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; background:linear-gradient(135deg, var(--a), var(--b) 55%, var(--c)) border-box; box-shadow:0 0 0 2px rgba(250,249,246,.35); transition:transform .2s ease, box-shadow .2s ease;}
+  .sw{width:46px; height:46px; border-radius:50%; border:0; cursor:pointer; padding:0; background:linear-gradient(135deg, var(--a), var(--b) 55%, var(--c)); box-shadow:0 0 0 2px rgba(250,249,246,.3); transition:transform .2s ease, box-shadow .2s ease;}
   .sw.on{box-shadow:0 0 0 3px #fff; transform:scale(1.12);}
   .sw:focus-visible{outline:2px solid var(--mint); outline-offset:4px;}
 
@@ -778,9 +784,9 @@
       <div class="ch-visual">
         <div class="viz v-color" id="colorViz" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
         <div class="swatches" id="swatches" role="group" aria-label="Color look">
-          <button class="sw on" data-pal="0" aria-label="Warm look" style="--a:#ff7a59;--b:#3fd6c4;--c:#8a6dff"></button>
-          <button class="sw" data-pal="1" aria-label="Teal look" style="--a:#1fb5a8;--b:#3b82f6;--c:#a3e635"></button>
-          <button class="sw" data-pal="2" aria-label="Golden look" style="--a:#f5b83d;--b:#e5484d;--c:#f97316"></button>
+          <button class="sw on" data-pal="0" aria-label="Warm look"></button>
+          <button class="sw" data-pal="1" aria-label="Teal look"></button>
+          <button class="sw" data-pal="2" aria-label="Golden look"></button>
         </div>
       </div>
     </article>
@@ -1180,7 +1186,7 @@
     const sws = Array.from(document.querySelectorAll('#swatches .sw'));
     sws.forEach(sw => sw.addEventListener('click', () => {
       if(!colorViz) return;
-      ['a','b','c'].forEach(k => colorViz.style.setProperty('--' + k, sw.style.getPropertyValue('--' + k)));
+      colorViz.dataset.pal = sw.dataset.pal;
       sws.forEach(x => x.classList.toggle('on', x === sw));
     }));
 
