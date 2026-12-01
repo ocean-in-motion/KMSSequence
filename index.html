@@ -1097,6 +1097,7 @@
     const viewport = trackEl.parentElement;
     let firstRender = true;
     function render(){
+      if(kind === 'video' && !firstRender){ trackEl.querySelectorAll('iframe').forEach(f => { try{ f.contentWindow.postMessage(JSON.stringify({event:'command', func:'pauseVideo', args:[]}), '*'); }catch(e){} }); }
       slides.forEach((s, i) => s.classList.toggle('active', i === index));
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
       updateCaption();
@@ -1114,7 +1115,7 @@
     if(prevEl) prevEl.addEventListener('click', () => { prev(); restartAuto(); });
     if(nextEl) nextEl.addEventListener('click', () => { next(); restartAuto(); });
 
-    function startAuto(){ if(items.length > 1) autoTimer = setInterval(next, 5000); }
+    function startAuto(){ if(items.length > 1 && kind !== 'video') autoTimer = setInterval(next, 5000); }
     function stopAuto(){ if(autoTimer) clearInterval(autoTimer); }
     function restartAuto(){ stopAuto(); startAuto(); }
 
